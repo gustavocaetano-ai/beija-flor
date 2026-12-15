@@ -11,11 +11,12 @@ A school's digital operation runs 300+ live classes per week across two units, w
 Scheduling, attendance, absences, shift coverage, recording requests and teacher-payment closing were handled manually across spreadsheets.
 
 ## What the system does / O que faz
-- Shift schedule and attendance check-in by geolocation
-- Absence alerts
+- Shift schedule and attendance check-in by geolocation, with travel and absence alerts
 - Shift coverage with one-tap acceptance
-- Recording requests
 - Teacher-payment closing
+- Automatic shift confirmation by message
+- Recording requests validated against schedule conflicts, room capacity and travel between units
+- Daily and weekly summaries to reduce email volume
 - Runs in **read-only mode over the original schedule**, so the source of truth is never altered
 
 ## Results / Resultados
@@ -27,8 +28,13 @@ Scheduling, attendance, absences, shift coverage, recording requests and teacher
 
 "Before" times are estimates of the earlier routine, not measured benchmarks.
 
+## Design decisions / Decisões de projeto
+- The original schedule stays **read-only**; the system works on top of it.
+- New features are rolled out gradually, enabled by **switches in the spreadsheet itself**.
+- A scheduling panel concentrates all triggers in a **single dispatcher**.
+
 ## Approach / Abordagem
-I act as the product owner: I define requirements, business rules and tests, and validate them in live operation. The code is written with AI assistance (Claude) in Google Apps Script. Iteration happens in production-like conditions, with the operations team as users.
+I act as the product owner: I define requirements, business rules and tests, and validate them in live operation. The code is written with AI assistance (Claude) in Google Apps Script. I tested each version in real use and led its adoption by the team.
 
 ## Stack
 Google Apps Script · Google Workspace (Sheets) · Claude
