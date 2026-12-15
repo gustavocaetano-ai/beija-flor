@@ -38,3 +38,7 @@ I act as the product owner: I define requirements, business rules and tests, and
 
 ## Stack
 Google Apps Script · Google Workspace (Sheets) · Claude
+
+## Demo
+
+A pasta [`demo/`](demo/) tem uma reimplementação didática de uma rotina (confirmação de turno), com dados totalmente fictícios e testes.
